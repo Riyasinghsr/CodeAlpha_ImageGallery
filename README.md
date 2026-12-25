@@ -41,19 +41,32 @@ Pixora brings together four image categories:
 
 ## 📁 Project Structure
 
+The repository is organized into separate folders for website images and project screenshots, keeping the code and visual assets easy to navigate.
+
 ```text
 CodeAlpha_ImageGallery/
 │
-├── index.html
-├── style.css
-├── script.js
+├── images/                      # Gallery image collection
+│   ├── animals/
+│   ├── architecture/
+│   ├── nature/
+│   └── travel/
 │
-└── images/
-    │
-    ├── animals/
-    ├── architecture/
-    ├── nature/
-    └── travel/
+├── screenshots/                 # Website preview screenshots
+│   ├── 01-homepage.png
+│   ├── 02-gallery.png
+│   ├── 03-nature.png
+│   ├── 04-travel.png
+│   ├── 05-animals.png
+│   ├── 06-architecture.png
+│   ├── 07-lightbox.png
+│   ├── 08-gallery-details.png
+│   └── 09-footer.png
+│
+├── index.html                   # Website structure
+├── style.css                    # Styling and responsive layout
+├── script.js                    # Gallery functionality
+└── README.md                    # Project documentation
 ```
 
 ## 🚀 Getting Started
