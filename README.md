@@ -92,3 +92,33 @@ The project focuses on building a responsive and interactive image gallery using
 
 *Web Development Intern – CodeAlpha*
 
+---
+
+## 📸 Website Preview
+
+### Homepage
+![Pixora Homepage](screenshots/01-homepage.png)
+
+### Complete Image Gallery
+![Pixora Gallery](screenshots/02-gallery.png)
+
+### Nature Collection
+![Nature Gallery](screenshots/03-nature.png)
+
+### Travel Collection
+![Travel Gallery](screenshots/04-travel.png)
+
+### Animals Collection
+![Animals Gallery](screenshots/05-animals.png)
+
+### Architecture Collection
+![Architecture Gallery](screenshots/06-architecture.png)
+
+### Image Lightbox
+![Pixora Lightbox](screenshots/07-lightbox.png)
+
+### Gallery Details
+![Gallery Details](screenshots/08-gallery-details.png)
+
+### Footer View
+![Pixora Final View](screenshots/09-footer.png)
