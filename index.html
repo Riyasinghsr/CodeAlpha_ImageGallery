@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A responsive and interactive image gallery.">
+
+    <title>Pixora | Image Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="#" class="logo">Pixora</a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#albums">Albums</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+
+
+        <!-- Welcome Section -->
+        <section class="hero" id="home">
+
+            <p class="eyebrow">YOUR PERSONAL PHOTO GALLERY</p>
+
+
+            <h1>
+                Every Picture<br>
+                <span class="heading-second-line">
+                    Has Its <span>Place.</span>
+                </span>
+            </h1>
+
+
+            <p class="hero-description">
+                Every picture, one place.
+                Browse, explore and enjoy your favourite pictures
+                in one beautiful gallery.
+            </p>
+
+        </section>
+
+
+
+        <!-- Gallery Section -->
+        <section class="gallery-section" id="gallery">
+
+            <header class="gallery-header">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>All Photos</h2>
+                </div>
+            </header>
+
+            <!-- Category Filters -->
+            <div class="filter-buttons" role="group" aria-label="Filter gallery images">
+
+                <button class="filter-btn active" data-category="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-category="nature">
+                    Nature
+                </button>
+
+                <button class="filter-btn" data-category="travel">
+                    Travel
+                </button>
+
+                <button class="filter-btn" data-category="animals">
+                    Animals
+                </button>
+
+                <button class="filter-btn" data-category="architecture">
+                    Architecture
+                </button>
+
+            </div>
+
+            <!-- Images will be added using JavaScript -->
+            <div class="gallery-grid" id="gallery-grid">
+
+            </div>
+
+        </section>
+
+        <!-- Albums Section -->
+        <section class="albums-section" id="albums">
+            <h2>Explore Your Collection</h2>
+            <p>Browse pictures by category.</p>
+        </section>
+
+    </main>
+
+    <!-- Image Lightbox -->
+    <dialog class="lightbox" id="lightbox">
+
+        <button class="close-btn" id="close-btn" aria-label="Close image viewer">
+            &times;
+        </button>
+
+        <button class="prev-btn" id="prev-btn" aria-label="Previous image">
+            &#10094;
+        </button>
+
+        <figure class="lightbox-content">
+
+            <img src="" alt="" id="lightbox-image">
+
+            <figcaption id="image-caption"></figcaption>
+
+        </figure>
+
+        <button class="next-btn" id="next-btn" aria-label="Next image">
+            &#10095;
+        </button>
+
+        <p class="image-counter" id="image-counter">1 / 1</p>
+
+    </dialog>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>Pixora | Interactive Image Gallery</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,565 @@
+/* =================================
+   1. GLOBAL DESIGN SETTINGS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg-color: #111111;
+    --surface-color: #1b1b1b;
+    --surface-hover: #252525;
+    --gold: #c6a15b;
+    --text-color: #f5f2eb;
+    --muted-color: #a5a19a;
+    --border-color: #303030;
+}
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+.site-header {
+    width: 100%;
+    background-color: var(--bg-color);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted-color);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+.hero {
+    max-width: 1400px;
+    margin: auto;
+    padding: 85px 6% 65px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.heading-second-line {
+    display: inline-block;
+    margin-left: 55px;
+}
+
+.hero-description {
+    color: var(--muted-color);
+    font-size: 15px;
+    max-width: 480px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+
+/* =================================
+   4. GALLERY SECTION
+================================= */
+
+.gallery-section {
+    max-width: 1400px;
+    margin: auto;
+    padding: 30px 6% 80px;
+}
+
+.gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.gallery-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+/* Category Filters */
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: var(--surface-color);
+    color: var(--muted-color);
+    border: 1px solid var(--border-color);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.filter-btn.active {
+    background: var(--gold);
+    color: #111111;
+    border-color: var(--gold);
+    font-weight: 700;
+}
+
+
+/* =================================
+   5. RESPONSIVE IMAGE GRID
+================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Image Hover Effect */
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =================================
+   6. LIGHTBOX DESIGN
+================================= */
+
+.lightbox {
+    position: relative;
+    width: 92%;
+    max-width: 1000px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 55px 65px 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    background-color: #181818;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(5px);
+}
+
+.lightbox-content {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.lightbox img {
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Lightbox Buttons */
+
+.lightbox button {
+    position: absolute;
+    background: var(--surface-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.lightbox button:hover {
+    background: var(--gold);
+    color: #111111;
+    border-color: var(--gold);
+}
+
+/* Close Button */
+
+.lightbox .close-btn {
+    top: 12px;
+    right: 12px;
+}
+
+/* Previous Button */
+
+.lightbox .prev-btn {
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Next Button */
+
+.lightbox .next-btn {
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Caption and Counter */
+
+#image-caption {
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 5px;
+}
+
+#image-counter {
+    color: var(--muted-color);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+
+/* =================================
+   7. LIGHTBOX ANIMATIONS
+================================= */
+
+.lightbox[open] {
+    animation: lightboxOpen 0.3s ease forwards;
+}
+
+.lightbox[open]::backdrop {
+    animation: backdropFade 0.3s ease forwards;
+}
+
+@keyframes lightboxOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes backdropFade {
+    from {
+        background: rgba(0, 0, 0, 0);
+    }
+
+    to {
+        background: rgba(0, 0, 0, 0.92);
+    }
+}
+
+/* Closing Animation */
+
+.lightbox.closing {
+    animation: lightboxClose 0.25s ease forwards;
+}
+
+.lightbox.closing::backdrop {
+    animation: backdropFadeOut 0.25s ease forwards;
+}
+
+@keyframes lightboxClose {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+@keyframes backdropFadeOut {
+    from {
+        background: rgba(0, 0, 0, 0.92);
+    }
+
+    to {
+        background: rgba(0, 0, 0, 0);
+    }
+}
+
+
+/* =================================
+   8. ALBUMS SECTION
+================================= */
+
+.albums-section {
+    max-width: 1400px;
+    margin: auto;
+    padding: 50px 6%;
+}
+
+
+/* =================================
+   9. TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 1024px) {
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =================================
+   10. MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 700px) {
+
+    /* Navigation */
+
+    .navbar {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 22px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    /* Hero Section */
+
+    .hero {
+        padding: 60px 5% 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 9vw, 55px);
+        line-height: 1.2;
+    }
+
+    .heading-second-line {
+        margin-left: 20px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-top: 16px;
+    }
+
+    /* Gallery Section */
+
+    .gallery-section {
+        padding: 25px 5% 60px;
+    }
+
+    .gallery-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .gallery-header h2 {
+        font-size: 28px;
+    }
+
+    .filter-buttons {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* Albums Section */
+
+    .albums-section {
+        padding: 40px 5%;
+    }
+
+    .albums-section h2 {
+        font-size: 26px;
+    }
+
+    .albums-section p {
+        font-size: 14px;
+    }
+
+    /* Lightbox */
+
+    .lightbox {
+        width: 94%;
+        padding: 50px 45px 22px;
+    }
+
+    .lightbox img {
+        max-height: 55vh;
+    }
+
+    .lightbox button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .lightbox .close-btn {
+        top: 10px;
+        right: 10px;
+    }
+
+    .lightbox .prev-btn {
+        left: 5px;
+    }
+
+    .lightbox .next-btn {
+        right: 5px;
+    }
+
+}
+
+
+/* =================================
+   11. SMALL MOBILE ADJUSTMENTS
+================================= */
+
+@media (max-width: 380px) {
+
+    .gallery-grid {
+        gap: 8px;
+    }
+
+    .gallery-item {
+        border-radius: 8px;
+    }
+
+}
+
